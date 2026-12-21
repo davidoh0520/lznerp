@@ -481,6 +481,7 @@ function displayBaseName(fileName) {
   return String(fileName || '')
     .replace(/\.[^.]+$/, '')
     .replace(/\s*\(\d+\)\s*$/, '')
+    .replace(/_\d{6}$/, '')
     .trim()
     .toUpperCase();
 }
@@ -616,7 +617,7 @@ async function syncDrawingFolder(fileList) {
       if (!old || file.lastModified >= old.file.lastModified) candidates.set(key, { item, file });
       return;
     }
-    const code = normalizedBaseName(file.name);
+    const code = normalizedBaseName(file.name).replace(/_\d{6}$/, '');
     if (!newGroups.has(code)) newGroups.set(code, { code, files: [] });
     newGroups.get(code).files.push(file);
   });
